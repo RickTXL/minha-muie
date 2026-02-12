@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabi 🖤</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0e0e13;
+    color:#f5d0e6;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle at 30% 40%, rgba(255,105,180,0.15), transparent 40%),
+               radial-gradient(circle at 70% 60%, rgba(255,20,147,0.15), transparent 40%);
+    animation:moveBg 20s ease-in-out infinite alternate;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{transform:translate(0,0);}
+    to{transform:translate(-100px,-50px);}
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    z-index:10;
+}
+
+nav button{
+    padding:10px 25px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#ff4d88,#ff85b3);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px #ff4d88;
+}
+
+.section{
+    min-height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:100px 20px;
+    animation:fade 1s ease forwards;
+}
+
+.section.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    font-size:3em;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#ff9acb,#ff4d88);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.gallery{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.gallery img{
+    width:300px;
+    border-radius:20px;
+    transition:0.5s;
+    box-shadow:0 0 30px rgba(255,105,180,0.3);
+}
+
+.gallery img:hover{
+    transform:scale(1.08) rotate(-2deg);
+    box-shadow:0 0 50px rgba(255,105,180,0.6);
+}
+
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,105,180,0.5);
+}
+
+.music-btn:hover{
+    background:#ff2e73;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:18px;
+    color:#ff4d88;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-100vh); opacity:0;}
+}
+
+iframe{
+    display:none;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+    <button onclick="show('inicio')">Início</button>
+    <button onclick="show('fotos')">Nós</button>
+    <button onclick="show('carta')">Carta</button>
+</nav>
+
+<div id="inicio" class="section active">
+    <h1>Gabi 🖤</h1>
+    <p>Você é o melhor capítulo da minha vida.</p>
+</div>
+
+<div id="fotos" class="section">
+    <h1>Nossos Momentos</h1>
+    <div class="gallery">
+        <img src="foto1.jpeg">
+        <img src="foto2.jpeg">
+    </div>
+</div>
+
+<div id="carta" class="section">
+    <h1>Para Você</h1>
+    <p>
+        Cada momento ao seu lado é especial.<br><br>
+        Seu sorriso é meu lugar favorito.<br>
+        Seu abraço é minha paz.<br><br>
+        Eu amo você, Gabi. Para sempre. 🖤
+    </p>
+</div>
+
+<button class="music-btn" onclick="playMusic()">Tocar Sweet 🎵</button>
+
+<iframe id="player" allow="autoplay"></iframe>
+
+<script>
+
+function show(id){
+    document.querySelectorAll(".section").forEach(sec=>{
+        sec.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+
+function playMusic(){
+    document.getElementById("player").src =
+    "https://www.youtube.com/embed/pZ31pyTZdh0?autoplay=1&loop=1&playlist=pZ31pyTZdh0";
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
